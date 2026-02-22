@@ -4,8 +4,11 @@ import common.Person;
 import common.PersonService;
 import common.PersonWithResumes;
 import common.Resume;
-import java.util.Collection;
-import java.util.Set;
+
+import java.util.*;
+import java.util.function.Function;
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
 /*
   Еще один вариант задачи обогащения
@@ -14,14 +17,29 @@ import java.util.Set;
   На выходе хотим получить объекты с персоной и ее списком резюме
  */
 public class Task8 {
-  private final PersonService personService;
+    private final PersonService personService;
 
-  public Task8(PersonService personService) {
-    this.personService = personService;
-  }
+    public Task8(PersonService personService) {
+        this.personService = personService;
+    }
 
-  public Set<PersonWithResumes> enrichPersonsWithResumes(Collection<Person> persons) {
-    Set<Resume> resumes = personService.findResumes(Set.of());
-    return Set.of();
-  }
+    public Set<PersonWithResumes> enrichPersonsWithResumes(Collection<Person> persons) {
+        Map<Integer, Set<Resume>> personResumesMap = personService.findResumes(
+                        persons.stream()
+                                .map(Person::id)
+                                .collect(Collectors.toSet())
+                )
+                .stream()
+                .collect(Collectors.groupingBy(
+                        Resume::personId,
+                        Collectors.toSet()
+                ));
+
+        return persons.stream()
+                .map(person -> new PersonWithResumes(
+                        person,
+                        personResumesMap.getOrDefault(person.id(), Collections.emptySet())
+                ))
+                .collect(Collectors.toSet());
+    }
 }
