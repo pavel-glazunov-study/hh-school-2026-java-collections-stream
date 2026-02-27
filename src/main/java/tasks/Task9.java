@@ -37,8 +37,9 @@ public class Task9 {
     // Тут фронтовая логика, делаем за них работу - склеиваем ФИО
     public String convertPersonToString(Person person) {
         // собираем в коллекцию и хоп хоп бам бам вуаля
-        List<String> data = List.of(person.secondName(), person.firstName(), person.middleName());
-        return data.stream().filter(Objects::nonNull).collect(Collectors.joining(" "));
+        return Stream.of(person.secondName(), person.firstName(), person.middleName())
+                .filter(Objects::nonNull)
+                .collect(Collectors.joining(" "));
     }
 
     // словарь id персоны -> ее имя
