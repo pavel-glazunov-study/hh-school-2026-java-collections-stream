@@ -47,17 +47,15 @@ public class Task9 {
         // используем все прелести стримов
         return persons.stream().collect(Collectors.toMap(
                 Person::id,
-                Person::firstName
+                this::convertPersonToString,
+                (a, b) -> a
         ));
     }
 
     // есть ли совпадающие в двух коллекциях персоны?
     public boolean hasSamePersons(Collection<Person> persons1, Collection<Person> persons2) {
         // переделываем во множества, чтобы потом посмотреть длину пересечения
-        Set<Person> set1 = new HashSet<>(persons1);
-        Set<Person> set2 = new HashSet<>(persons2);
-
-        return set1.stream().anyMatch(set2::contains);
+        return new HashSet<>(persons1).stream().anyMatch(new HashSet<>(persons2)::contains);
 
     }
 
