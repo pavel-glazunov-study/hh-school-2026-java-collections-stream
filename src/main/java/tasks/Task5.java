@@ -24,9 +24,8 @@ public class Task5 {
     }
 
     public List<ApiPersonDto> convert(List<Person> persons, Map<Integer, Integer> personAreaIds) {
-        return persons.stream().map(person -> {
-            Integer regionCode = personAreaIds.get(person.id());
-            return personConverter.convert(person, regionCode);
-        }).collect(Collectors.toList());
+        return persons.stream().map(
+                        person -> personConverter.convert(person, personAreaIds.get(person.id())))
+                .collect(Collectors.toList());
     }
 }
