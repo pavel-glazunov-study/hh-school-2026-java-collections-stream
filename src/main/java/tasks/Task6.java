@@ -24,13 +24,13 @@ public class Task6 {
         Map<Integer, Area> areaMap = areas.stream().collect(Collectors.toMap(Area::getId, Function.identity()));
 
         return persons.stream()
-                .flatMap(person -> {
-                    Set<Integer> areaIds = personAreaIds.get(person.id());
-                    return areaIds.stream().map(areaId -> {
-                        Area area = areaMap.get(areaId);
-                        return person.firstName() + " - " + area.getName();
-                    });
-                })
+                .flatMap(
+                        person -> personAreaIds.get(person.id())
+                                .stream()
+                                .map(areaId ->
+                                        person.firstName() + " - " + areaMap.get(areaId).getName()
+                                )
+                )
                 .collect(Collectors.toSet());
     }
 }
