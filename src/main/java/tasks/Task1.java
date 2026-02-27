@@ -24,12 +24,9 @@ public class Task1 {
 
     // O(n)
     public List<Person> findOrderedPersons(List<Integer> personIds) {
-        Set<Person> persons = personService.findPersons(personIds);
-        Map<Integer, Person> personsMap = persons.stream().collect(Collectors.toMap(
+        return personIds.stream().map(personService.findPersons(personIds).stream().collect(Collectors.toMap(
                 Person::id,
                 Function.identity()
-        ));
-
-        return personIds.stream().map(personsMap::get).collect(Collectors.toList());
+        ))::get).collect(Collectors.toList());
     }
 }
